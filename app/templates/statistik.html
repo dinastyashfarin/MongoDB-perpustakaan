@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Statistik{% endblock %}
+{% block content %}
+<h2>Statistik per kategori</h2>
+<table>
+  <thead>
+    <tr><th>Kategori</th><th>Jumlah judul</th><th>Total stok</th><th>Rata-rata tahun</th></tr>
+  </thead>
+  <tbody>
+  {% for r in hasil %}
+    <tr>
+      <td>{{ r._id }}</td>
+      <td>{{ r.jumlah_judul }}</td>
+      <td>{{ r.total_stok }}</td>
+      <td>{{ "%.1f" | format(r.rata_tahun) }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="kosong">Belum ada data.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

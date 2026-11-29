@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Halo, {{ nama }}!</h1>
+<p>Hobi:</p>
+<ul>
+  {% for h in hobi %}
+  <li>{{ h }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

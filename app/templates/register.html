@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Registrasi{% endblock %}
+{% block content %}
+<h2>Registrasi</h2>
+<form method="post" class="form kecil">
+  <label>Username
+    <input type="text" name="username" autofocus>
+  </label>
+  <label>Password (min. 6 karakter)
+    <input type="password" name="password">
+  </label>
+  <div><button type="submit">Daftar</button></div>
+</form>
+<p class="muted">Sudah punya akun? <a href="{{ url_for('auth.login') }}">Login</a></p>
+{% endblock %}

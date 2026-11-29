@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Perpustakaan Mini{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('books.index') }}">Perpustakaan Mini</a>
+    <nav>
+      <a href="{{ url_for('books.index') }}">Daftar</a>
+      <a href="{{ url_for('books.statistik') }}">Statistik</a>
+      {% if g.user %}
+        <a class="btn-light" href="{{ url_for('books.create') }}">+ Tambah Buku</a>
+        <span class="who">{{ g.user.username }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+          <button type="submit" class="link">Logout</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a href="{{ url_for('auth.register') }}">Daftar</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="wrap">
+    {% for kategori, pesan in get_flashed_messages(with_categories=true) %}
+      <div class="alert {{ kategori }}">{{ pesan }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

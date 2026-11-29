@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="get" class="cari">
+  <input type="text" name="q" value="{{ q }}" placeholder="Cari judul atau penulis...">
+  <button type="submit">Cari</button>
+  {% if q %}<a href="{{ url_for('books.index') }}">Reset</a>{% endif %}
+</form>
+
+<p class="muted">
+  {% if q %}Hasil untuk "{{ q }}": {% endif %}{{ total }} buku
+  &middot; halaman {{ page }} dari {{ pages }}
+</p>
+
+<table>
+  <thead>
+    <tr><th>Judul</th><th>Penulis</th><th>Kategori</th><th>Tahun</th><th>Stok</th><th></th></tr>
+  </thead>
+  <tbody>
+  {% for b in books %}
+    <tr>
+      <td><a href="{{ url_for('books.detail', book_id=b._id) }}">{{ b.judul }}</a></td>
+      <td>{{ b.penulis }}</td>
+      <td>{{ b.kategori }}</td>
+      <td>{{ b.tahun }}</td>
+      <td>{{ b.stok }}</td>
+      <td class="aksi">
+        {% if g.user %}
+          <a href="{{ url_for('books.edit', book_id=b._id) }}">Ubah</a>
+          <form method="post" action="{{ url_for('books.delete', book_id=b._id) }}" class="inline"
+                onsubmit="return confirm('Hapus buku ini?')">
+            <button type="submit" class="link danger">Hapus</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="kosong">Belum ada buku.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% if pages > 1 %}
+<div class="paging">
+  {% if page > 1 %}
+    <a href="{{ url_for('books.index', q=q or None, page=page-1) }}">&laquo; Sebelumnya</a>
+  {% endif %}
+  {% for p in range(1, pages + 1) %}
+    {% if p == page %}<strong>{{ p }}</strong>
+    {% else %}<a href="{{ url_for('books.index', q=q or None, page=p) }}">{{ p }}</a>{% endif %}
+  {% endfor %}
+  {% if page < pages %}
+    <a href="{{ url_for('books.index', q=q or None, page=page+1) }}">Berikutnya &raquo;</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

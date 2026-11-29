@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ judul_halaman }}{% endblock %}
+{% block content %}
+<h2>{{ judul_halaman }}</h2>
+<form method="post" class="form">
+  <label>Judul
+    <input type="text" name="judul" value="{{ data.get('judul', '') }}">
+  </label>
+  <label>Penulis
+    <input type="text" name="penulis" value="{{ data.get('penulis', '') }}">
+  </label>
+  <label>Kategori
+    <input type="text" name="kategori" value="{{ data.get('kategori', '') }}" placeholder="Novel, Sains, Teknologi...">
+  </label>
+  <div class="dua">
+    <label>Tahun
+      <input type="text" name="tahun" value="{{ data.get('tahun', '') }}">
+    </label>
+    <label>Stok
+      <input type="text" name="stok" value="{{ data.get('stok', '') }}">
+    </label>
+  </div>
+  <label>Tag (pisahkan dengan koma)
+    <input type="text" name="tag" value="{{ data.get('tag', '') if data.get('tag') is string else '' }}">
+  </label>
+  <div>
+    <button type="submit">Simpan</button>
+    <a href="{{ url_for('books.index') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

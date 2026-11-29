@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1c2b24; background: #f4f7f5; }
+a { color: #2e7d55; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar { background: #2e8b57; color: #fff; display: flex; align-items: center;
+          justify-content: space-between; padding: 12px 28px; }
+.topbar a { color: #fff; }
+.brand { font-weight: 700; font-size: 18px; }
+.topbar nav { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.btn-light { background: #fff; color: #2e8b57 !important; padding: 6px 12px; border-radius: 5px; }
+.who { opacity: .85; }
+
+.wrap { max-width: 920px; margin: 24px auto; padding: 0 20px; }
+h2 { margin: 0 0 14px; }
+
+.alert { padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+.alert.success { background: #d3e8da; }
+.alert.danger { background: #f6d6d6; color: #7a1f1f; }
+.alert.info { background: #e3ecf5; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; font-size: 14px; }
+th { background: #eaf1ed; }
+tbody tr:nth-child(even) { background: #f3f8f5; }
+td.kosong { text-align: center; color: #777; padding: 24px; }
+td.aksi { white-space: nowrap; }
+
+.cari { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+.cari input { flex: 1; }
+input[type=text], input[type=password] { width: 100%; padding: 8px 10px; border: 1px solid #c4d1ca;
+                                         border-radius: 5px; font-size: 14px; }
+button { background: #2e8b57; color: #fff; border: 0; padding: 8px 16px; border-radius: 5px;
+         font-size: 14px; cursor: pointer; }
+button.link { background: none; color: #2e7d55; padding: 0; }
+button.danger { color: #b03030; }
+.topbar button.link { color: #fff; }
+form.inline { display: inline; margin-left: 6px; }
+
+.muted { color: #6b7c74; font-size: 13px; }
+.paging { margin-top: 14px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+
+.form { background: #fff; padding: 20px; border-radius: 8px; display: grid; gap: 14px; max-width: 560px; }
+.form.kecil { max-width: 380px; }
+.form label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+.dua { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+dl.detail { background: #fff; padding: 16px 20px; border-radius: 8px; display: grid;
+            grid-template-columns: 140px 1fr; gap: 8px 12px; font-size: 14px; }
+dl.detail dt { font-weight: 600; color: #4b5d54; }
+dl.detail dd { margin: 0; }

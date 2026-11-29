@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ book.judul }}{% endblock %}
+{% block content %}
+<h2>{{ book.judul }}</h2>
+<dl class="detail">
+  <dt>Penulis</dt><dd>{{ book.penulis }}</dd>
+  <dt>Kategori</dt><dd>{{ book.kategori }}</dd>
+  <dt>Tahun terbit</dt><dd>{{ book.tahun }}</dd>
+  <dt>Stok</dt><dd>{{ book.stok }}</dd>
+  <dt>Tag</dt><dd>{{ book.tag | join(", ") or "-" }}</dd>
+  <dt>Dibuat</dt><dd>{{ book.created_at | wib }}</dd>
+  <dt>Diubah</dt><dd>{{ book.updated_at | wib }}</dd>
+  <dt>_id</dt><dd><code>{{ book._id }}</code></dd>
+</dl>
+<p>
+  <a href="{{ url_for('books.index') }}">&laquo; Kembali</a>
+  {% if g.user %}
+    &nbsp;|&nbsp; <a href="{{ url_for('books.edit', book_id=book._id) }}">Ubah</a>
+  {% endif %}
+</p>
+{% endblock %}
